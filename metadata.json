@@ -1,0 +1,6 @@
+{
+  "name": "EDU LMT",
+  "description": "Hệ thống đăng ký, xác thực mã vai trò Owner, Giáo viên, Phụ huynh và Học sinh với kiểm tra phía máy chủ và nhật ký xác thực EDU LMT.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,253 @@
+import type { CompactQuestionTuple, SubjectBank } from './types.ts';
+
+function shuffleNumericOptions(
+  correct: string,
+  distractors: [string, string, string],
+  slot: number
+): { options: [string, string, string, string]; correctIndex: 0 | 1 | 2 | 3 } {
+  const idx = (slot % 4) as 0 | 1 | 2 | 3;
+  const arr = [...distractors];
+  arr.splice(idx, 0, correct);
+  return {
+    options: [arr[0], arr[1], arr[2], arr[3]],
+    correctIndex: idx,
+  };
+}
+
+function makeMathQ(
+  questionText: string,
+  correct: string,
+  distractors: [string, string, string],
+  slot: number,
+  explanation: string
+): CompactQuestionTuple {
+  const { options, correctIndex } = shuffleNumericOptions(correct, distractors, slot);
+  return [questionText, options, correctIndex, explanation];
+}
+
+export const MATH_BANK: SubjectBank = {
+  'Mầm non (3–5 tuổi)': {
+    title: 'Mầm non: Đếm số 1–10, Hình khối & Màu sắc quanh bé',
+    description: 'Làm quen số đếm từ 1 đến 10, phép gộp đơn giản, so sánh nhiều ít và nhận biết hình khối cơ bản.',
+    questions: [
+      ['Bé đếm xem trên một bàn tay phải có tất cả mấy ngón tay?', ['3 ngón tay', '5 ngón tay', '7 ngón tay', '10 ngón tay'], 1, 'Mỗi bàn tay bình thường có 5 ngón tay: ngón cái, trỏ, giữa, áp út và út.'],
+      ['Bánh xe đạp và mặt đồng hồ treo tường thường có hình dạng gì?', ['Hình vuông', 'Hình tam giác', 'Hình tròn', 'Hình chữ nhật'], 2, 'Bánh xe và mặt đồng hồ có đường bao cong khép kín giống hình tròn.'],
+      ['Bé có 2 quả táo, mẹ cho bé thêm 1 quả táo nữa. Bé có tất cả mấy quả táo?', ['2 quả táo', '3 quả táo', '4 quả táo', '1 quả táo'], 1, '2 quả thêm 1 quả nữa là 2 + 1 = 3 quả táo.'],
+      ['Đèn tín hiệu giao thông báo hiệu "Được phép đi" có màu gì?', ['Màu đỏ', 'Màu vàng', 'Màu xanh lá', 'Màu tím'], 2, 'Đèn xanh là được phép đi, đèn đỏ dừng lại và đèn vàng đi chậm chuẩn bị dừng.'],
+      ['Số nào đứng ngay sau số 4 khi bé đếm từ 1 đến 10?', ['Số 3', 'Số 5', 'Số 6', 'Số 2'], 1, 'Thứ tự đếm là 1, 2, 3, 4 rồi đến 5.'],
+      ['Một chiếc ô tô con bình thường có mấy bánh xe chạm đất?', ['2 bánh xe', '4 bánh xe', '6 bánh xe', '1 bánh xe'], 1, 'Ô tô con có 2 bánh phía trước và 2 bánh phía sau, tổng là 4 bánh xe.'],
+      ['Hình tam giác có bao nhiêu cạnh?', ['2 cạnh', '3 cạnh', '4 cạnh', '5 cạnh'], 1, 'Hình tam giác luôn có đúng 3 cạnh và 3 góc.'],
+      ['Trong hộp có 4 chiếc kẹo, bé ăn mất 1 chiếc kẹo. Trong hộp còn lại mấy chiếc kẹo?', ['2 chiếc', '3 chiếc', '4 chiếc', '5 chiếc'], 1, '4 chiếc bớt đi 1 chiếc còn lại 3 chiếc kẹo.'],
+      ['Con vật nào to lớn hơn khi so sánh con voi và con kiến?', ['Con kiến to hơn', 'Con voi to hơn', 'Hai con bằng nhau', 'Con kiến nặng hơn'], 1, 'Con voi có kích thước rất lớn so với con kiến nhỏ bé.'],
+      ['Cả hai bàn tay của bé gộp lại có tất cả bao nhiêu ngón tay?', ['5 ngón tay', '8 ngón tay', '10 ngón tay', '12 ngón tay'], 2, 'Mỗi bàn tay có 5 ngón, hai bàn tay có 5 + 5 = 10 ngón tay.'],
+    ],
+  },
+  'Lớp 1': {
+    title: 'Toán Lớp 1: Đếm số & Cộng trừ trong phạm vi 20',
+    description: 'Luyện tính nhẩm nhanh cộng trừ trong phạm vi 20, số liền trước liền sau và so sánh độ dài.',
+    questions: [
+      ['Kết quả của phép tính 7 + 5 bằng bao nhiêu?', ['11', '12', '13', '14'], 1, 'Ta tách 5 = 3 + 2, có 7 + 3 = 10, cộng thêm 2 bằng 12.'],
+      ['Số liền sau của số 18 là số nào?', ['17', '19', '20', '16'], 1, 'Số liền sau của một số tự nhiên lớn hơn số đó 1 đơn vị: 18 + 1 = 19.'],
+      ['Trong các số sau: 14, 9, 20, 11 — số nào lớn nhất?', ['14', '9', '20', '11'], 2, 'Số 20 gồm 2 chục, lớn hơn 14, 11 và 9.'],
+      ['Lan có 15 viên bi, Lan cho bạn 6 viên bi. Hỏi Lan còn lại bao nhiêu viên bi?', ['8 viên bi', '9 viên bi', '10 viên bi', '11 viên bi'], 1, 'Số viên bi còn lại của Lan là 15 - 6 = 9 (viên bi).'],
+      makeMathQ('Kết quả của phép tính 9 + 6 là bao nhiêu?', '15', ['14', '16', '13'], 0, '9 + 1 + 5 = 15.'),
+      makeMathQ('Số liền trước của số 10 là số nào?', '9', ['11', '8', '0'], 1, 'Số liền trước của 10 nhỏ hơn 10 một đơn vị: 10 - 1 = 9.'),
+      makeMathQ('Phép tính 17 - 8 cho kết quả bằng bao nhiêu?', '9', ['8', '10', '7'], 2, '17 - 7 - 1 = 9.'),
+      makeMathQ('Số 24 gồm mấy chục và mấy đơn vị?', '2 chục và 4 đơn vị', ['4 chục và 2 đơn vị', '2 chục và 0 đơn vị', '1 chục và 4 đơn vị'], 0, 'Chữ số hàng chục là 2, chữ số hàng đơn vị là 4.'),
+      makeMathQ('1 tuần lễ có bao nhiêu ngày?', '7 ngày', ['5 ngày', '6 ngày', '10 ngày'], 3, 'Một tuần gồm 7 ngày từ thứ Hai đến Chủ nhật.'),
+      makeMathQ('Nếu kim ngắn đồng hồ chỉ số 8 và kim dài chỉ số 12 thì lúc đó là mấy giờ?', '8 giờ đúng', ['12 giờ đúng', '8 giờ rưỡi', '7 giờ đúng'], 1, 'Kim dài chỉ 12 và kim ngắn chỉ 8 là 8 giờ đúng.'),
+    ],
+  },
+  'Lớp 2': {
+    title: 'Toán Lớp 2: Bảng nhân 2–5 & Đơn vị đo độ dài',
+    description: 'Thành thạo bảng nhân chia 2 đến 5, phép cộng trừ có nhớ trong phạm vi 100 và quy đổi cm, dm, m.',
+    questions: [
+      ['Kết quả của phép nhân 4 × 7 bằng bao nhiêu?', ['24', '28', '32', '21'], 1, 'Theo bảng nhân 4, ta có 4 × 7 = 28.'],
+      ['1 mét (m) bằng bao nhiêu xăng-ti-mét (cm)?', ['10 cm', '100 cm', '1000 cm', '50 cm'], 1, '1 m = 10 dm = 100 cm.'],
+      ['Tính tổng: 38 + 47 = ?', ['75', '85', '86', '95'], 1, '8 + 7 = 15 viết 5 nhớ 1; 3 + 4 + 1 = 8, kết quả là 85.'],
+      ['Có 20 chiếc bánh chia đều vào 5 đĩa. Mỗi đĩa có mấy chiếc bánh?', ['3 chiếc', '4 chiếc', '5 chiếc', '6 chiếc'], 1, 'Mỗi đĩa có 20 : 5 = 4 (chiếc bánh).'],
+      makeMathQ('Kết quả của phép tính 5 × 8 bằng bao nhiêu?', '40', ['35', '45', '30'], 0, 'Theo bảng nhân 5: 5 × 8 = 40.'),
+      makeMathQ('Thực hiện phép trừ có nhớ: 72 - 36 = ?', '36', ['46', '34', '44'], 2, '12 - 6 = 6, 7 trừ 1 nhớ còn 6, 6 - 3 = 3; vậy 72 - 36 = 36.'),
+      makeMathQ('Độ dài 3 dm đổi ra đơn vị xăng-ti-mét (cm) bằng bao nhiêu?', '30 cm', ['3 cm', '300 cm', '13 cm'], 3, 'Vì 1 dm = 10 cm nên 3 dm = 30 cm.'),
+      makeMathQ('Phép chia 27 : 3 cho kết quả bằng bao nhiêu?', '9', ['8', '7', '6'], 1, 'Vì 3 × 9 = 27 nên 27 : 3 = 9.'),
+      makeMathQ('Tìm x biết: x + 25 = 60', 'x = 35', ['x = 45', 'x = 85', 'x = 25'], 0, 'Muốn tìm số hạng chưa biết ta lấy tổng trừ số hạng đã biết: 60 - 25 = 35.'),
+      makeMathQ('Một hình tứ giác có 4 cạnh lần lượt dài 3 cm, 4 cm, 5 cm và 6 cm. Chu vi hình tứ giác đó là?', '18 cm', ['15 cm', '20 cm', '12 cm'], 2, 'Chu vi bằng tổng độ dài 4 cạnh: 3 + 4 + 5 + 6 = 18 cm.'),
+    ],
+  },
+  'Lớp 3': {
+    title: 'Toán Lớp 3: Bảng nhân chia 6–9 & Chu vi diện tích cơ bản',
+    description: 'Rèn bảng cửu chương 6–9, tính giá trị biểu thức, chu vi và diện tích hình vuông, hình chữ nhật.',
+    questions: [
+      makeMathQ('Kết quả của phép nhân 7 × 8 bằng bao nhiêu?', '56', ['54', '48', '63'], 0, 'Theo bảng nhân 7, 7 × 8 = 56.'),
+      makeMathQ('Phép chia 72 : 9 có thương bằng bao nhiêu?', '8', ['7', '9', '6'], 1, 'Vì 9 × 8 = 72 nên 72 : 9 = 8.'),
+      makeMathQ('Một hình vuông có cạnh dài 6 cm. Chu vi hình vuông đó là?', '24 cm', ['12 cm', '36 cm', '18 cm'], 2, 'Chu vi hình vuông = cạnh × 4 = 6 × 4 = 24 cm.'),
+      makeMathQ('Hình chữ nhật có chiều dài 9 cm và chiều rộng 4 cm. Diện tích hình chữ nhật là?', '36 cm²', ['26 cm²', '13 cm²', '40 cm²'], 3, 'Diện tích hình chữ nhật = dài × rộng = 9 × 4 = 36 cm².'),
+      makeMathQ('Tính giá trị biểu thức: 45 + 15 × 2 = ?', '75', ['120', '60', '90'], 0, 'Nhân chia trước, cộng trừ sau: 15 × 2 = 30; 45 + 30 = 75.'),
+      makeMathQ('Một ngày có 24 giờ. Hỏi 1/4 ngày là bao nhiêu giờ?', '6 giờ', ['4 giờ', '8 giờ', '12 giờ'], 1, '24 : 4 = 6 giờ.'),
+      makeMathQ('Số 4.508 đọc như thế nào?', 'Bốn nghìn năm trăm linh tám', ['Bốn nghìn năm trăm tám mươi', 'Bốn trăm năm mươi tám', 'Bốn nghìn năm mươi tám'], 2, 'Chữ số hàng nghìn là 4, trăm là 5, chục là 0 (đọc là linh), đơn vị là 8.'),
+      makeMathQ('Phép tính 125 × 4 có kết quả là?', '500', ['400', '480', '520'], 3, '125 × 2 = 250; 250 × 2 = 500.'),
+      makeMathQ('Trong phép chia có dư với số chia là 7, số dư lớn nhất có thể là bao nhiêu?', '6', ['7', '5', '8'], 1, 'Số dư luôn nhỏ hơn số chia, nên số dư lớn nhất là 7 - 1 = 6.'),
+      makeMathQ('1 ki-lô-gam (kg) bằng bao nhiêu gam (g)?', '1.000 g', ['100 g', '10 g', '10.000 g'], 0, 'Theo bảng đơn vị đo khối lượng, 1 kg = 1.000 g.'),
+    ],
+  },
+  'Lớp 4': {
+    title: 'Toán Lớp 4: Phân số, Trung bình cộng & Tổng – Hiệu',
+    description: 'Thực hiện phép tính phân số, tìm hai số khi biết tổng và hiệu, trung bình cộng và đo góc.',
+    questions: [
+      makeMathQ('Trung bình cộng của ba số 12, 18 và 24 là bao nhiêu?', '18', ['16', '20', '54'], 0, 'Trung bình cộng = (12 + 18 + 24) : 3 = 54 : 3 = 18.'),
+      makeMathQ('Tổng của hai số là 40, hiệu của chúng là 8. Số lớn là bao nhiêu?', '24', ['16', '32', '20'], 1, 'Số lớn = (Tổng + Hiệu) : 2 = (40 + 8) : 2 = 24.'),
+      makeMathQ('Rút gọn phân số 18/24 về phân số tối giản ta được?', '3/4', ['2/3', '6/8', '9/12'], 2, 'Chia cả tử và mẫu cho 6: 18:6 = 3, 24:6 = 4 -> 3/4.'),
+      makeMathQ('Tính tổng hai phân số: 2/5 + 1/5 = ?', '3/5', ['3/10', '2/25', '1/5'], 3, 'Cộng hai phân số cùng mẫu: giữ nguyên mẫu 5, cộng tử 2 + 1 = 3 -> 3/5.'),
+      makeMathQ('2 tấn 50 kg bằng bao nhiêu ki-lô-gam?', '2.050 kg', ['250 kg', '2.500 kg', '20.050 kg'], 0, '1 tấn = 1.000 kg nên 2 tấn = 2.000 kg, cộng 50 kg = 2.050 kg.'),
+      makeMathQ('Số nào sau đây chia hết cho cả 2 và 5?', '1.240', ['1.245', '1.242', '1.248'], 1, 'Số chia hết cho cả 2 và 5 có chữ số tận cùng là 0.'),
+      makeMathQ('Góc bẹt có số đo bằng bao nhiêu độ?', '180°', ['90°', '60°', '360°'], 2, 'Góc vuông 90°, góc bẹt bằng hai góc vuông là 180°.'),
+      makeMathQ('Diện tích hình bình hành có độ dài đáy 12 cm và chiều cao 5 cm là?', '60 cm²', ['30 cm²', '34 cm²', '17 cm²'], 3, 'Diện tích hình bình hành = đáy × chiều cao = 12 × 5 = 60 cm².'),
+      makeMathQ('Giá trị của 3/4 của 80 là bao nhiêu?', '60', ['20', '40', '75'], 1, '80 × 3 : 4 = 240 : 4 = 60.'),
+      makeMathQ('Một thế kỷ có bao nhiêu năm?', '100 năm', ['10 năm', '50 năm', '1.000 năm'], 0, '1 thế kỷ bằng 100 năm.'),
+    ],
+  },
+  'Lớp 5': {
+    title: 'Toán Lớp 5: Số thập phân, Tỉ số phần trăm & Hình học',
+    description: 'Ôn luyện tính toán với số thập phân, tỉ số phần trăm, diện tích tam giác và bài toán chuyển động đều.',
+    questions: [
+      ['Số thập phân nào lớn nhất trong các số: 4,29 ; 4,3 ; 4,099 ; 4,295?', ['4,29', '4,3', '4,099', '4,295'], 1, 'So sánh hàng phần mười: 4,3 có chữ số hàng phần mười là 3 (tức 4,300), lớn hơn 2 và 0.'],
+      ['Viết tỉ số 3/4 dưới dạng tỉ số phần trăm là bao nhiêu?', ['34%', '43%', '75%', '80%'], 2, '3 : 4 = 0,75 = 75%.'],
+      ['Diện tích hình tam giác có độ dài đáy 10 cm và chiều cao 6 cm là?', ['60 cm²', '30 cm²', '16 cm²', '32 cm²'], 1, 'Diện tích tam giác = (đáy × cao) / 2 = (10 × 6) / 2 = 30 cm².'],
+      ['Một xe máy đi quãng đường 90 km hết 2 giờ. Vận tốc của xe máy là?', ['45 km/giờ', '180 km/giờ', '40 km/giờ', '50 km/giờ'], 0, 'Vận tốc v = s / t = 90 / 2 = 45 km/giờ.'],
+      makeMathQ('Kết quả của phép tính 3,45 × 100 là?', '345', ['34,5', '3.450', '0,0345'], 1, 'Nhân một số thập phân với 100 ta dịch dấu phẩy sang phải 2 chữ số.'),
+      makeMathQ('Tính: 12,6 : 3 = ?', '4,2', ['4,02', '42', '3,2'], 2, '12 : 3 = 4, viết dấu phẩy, 6 : 3 = 2 -> 4,2.'),
+      makeMathQ('25% của 200 bằng bao nhiêu?', '50', ['25', '75', '40'], 3, '200 × 25 : 100 = 50.'),
+      makeMathQ('Diện tích hình thang có hai đáy 8 cm, 12 cm và chiều cao 5 cm là?', '50 cm²', ['100 cm²', '40 cm²', '60 cm²'], 0, 'S = ((8 + 12) × 5) / 2 = 100 / 2 = 50 cm².'),
+      makeMathQ('Thể tích hình lập phương có cạnh 3 cm là bao nhiêu?', '27 cm³', ['9 cm³', '18 cm³', '54 cm³'], 1, 'Thể tích hình lập phương V = a × a × a = 3 × 3 × 3 = 27 cm³.'),
+      makeMathQ('Một ô tô đi với vận tốc 50 km/h trong 1,5 giờ. Quãng đường đi được là?', '75 km', ['51,5 km', '100 km', '65 km'], 2, 'Quãng đường s = v × t = 50 × 1,5 = 75 km.'),
+    ],
+  },
+  'Lớp 6': {
+    title: 'Toán Lớp 6: Số nguyên tố, ƯCLN, Số nguyên âm & Góc',
+    description: 'Chinh phục phép toán số nguyên, tính chất chia hết, ước chung lớn nhất và xác suất thực nghiệm.',
+    questions: [
+      makeMathQ('Số nguyên tố chẵn duy nhất là số nào?', '2', ['4', '0', '6'], 0, '2 chỉ có hai ước là 1 và 2; mọi số chẵn lớn hơn 2 đều chia hết cho 2.'),
+      makeMathQ('Ước chung lớn nhất (ƯCLN) của 12 và 18 là bao nhiêu?', '6', ['3', '36', '12'], 1, '12 = 2²·3 và 18 = 2·3², nên ƯCLN(12, 18) = 2·3 = 6.'),
+      makeMathQ('Giá trị của lũy thừa 2⁵ bằng bao nhiêu?', '32', ['10', '16', '64'], 2, '2⁵ = 2 × 2 × 2 × 2 × 2 = 32.'),
+      makeMathQ('Kết quả của phép tính (-15) + 9 bằng bao nhiêu?', '-6', ['6', '-24', '24'], 3, 'Cộng hai số nguyên trái dấu: -(15 - 9) = -6.'),
+      makeMathQ('Bội chung nhỏ nhất (BCNN) của 4 và 6 là?', '12', ['2', '24', '8'], 0, 'Bội chung nhỏ nhất khác 0 của 4 và 6 là 12.'),
+      makeMathQ('Tích (-4) × (-7) có kết quả bằng bao nhiêu?', '28', ['-28', '11', '-11'], 1, 'Tích hai số nguyên âm là một số nguyên dương: 4 × 7 = 28.'),
+      makeMathQ('Nếu góc xOy = 90° thì góc xOy là loại góc gì?', 'Góc vuông', ['Góc nhọn', 'Góc tù', 'Góc bẹt'], 2, 'Góc có số đo đúng 90° gọi là góc vuông.'),
+      makeMathQ('Số đối của số nguyên -23 là số nào?', '23', ['-23', '1/23', '0'], 3, 'Số đối của -a là a, vậy số đối của -23 là 23.'),
+      makeMathQ('Tìm số nguyên x thỏa mãn: x - 5 = -12', 'x = -7', ['x = 7', 'x = -17', 'x = 17'], 0, 'x = -12 + 5 = -7.'),
+      makeMathQ('Trong một hộp có 3 bi xanh và 7 bi đỏ. Rút ngẫu nhiên 1 bi, xác suất thực nghiệm lý thuyết ra bi xanh là?', '3/10', ['3/7', '7/10', '1/3'], 1, 'Có 3 khả năng bi xanh trên tổng số 10 viên bi, tỉ số là 3/10.'),
+    ],
+  },
+  'Lớp 7': {
+    title: 'Toán Lớp 7: Số hữu tỉ, Tỉ lệ thức & Tam giác',
+    description: 'Luyện tập số hữu tỉ, tính chất dãy tỉ số bằng nhau, tổng ba góc tam giác và hai đường thẳng song song.',
+    questions: [
+      makeMathQ('Tổng số đo ba góc trong của một tam giác bất kỳ luôn bằng bao nhiêu?', '180°', ['90°', '270°', '360°'], 0, 'Định lý tổng ba góc trong một tam giác luôn bằng 180°.'),
+      makeMathQ('Tìm x trong tỉ lệ thức: x/6 = 4/3', 'x = 8', ['x = 2', 'x = 12', 'x = 18'], 1, 'x = (6 × 4) / 3 = 24 / 3 = 8.'),
+      makeMathQ('Giá trị tuyệt đối |-7/2| bằng bao nhiêu?', '7/2', ['-7/2', '2/7', '-2/7'], 2, 'Giá trị tuyệt đối của một số khác 0 luôn dương: |-7/2| = 7/2.'),
+      makeMathQ('Cho tam giác ABC vuông tại A, biết góc B = 35°. Số đo góc C là?', '55°', ['45°', '65°', '145°'], 3, 'Trong tam giác vuông, hai góc nhọn phụ nhau: C = 90° - 35° = 55°.'),
+      makeMathQ('Kết quả của phép tính (1/2)³ là?', '1/8', ['1/6', '3/2', '1/4'], 0, '(1/2)³ = 1³/2³ = 1/8.'),
+      makeMathQ('Nếu đại lượng y tỉ lệ thuận với x theo công thức y = 5x. Khi x = 4 thì y bằng?', '20', ['9', '1,25', '15'], 1, 'Thay x = 4 vào y = 5x được y = 5 × 4 = 20.'),
+      makeMathQ('Khi một đường thẳng cắt hai đường thẳng song song thì cặp góc so le trong như thế nào?', 'Bằng nhau', ['Bù nhau (tổng 180°)', 'Phụ nhau (tổng 90°)', 'Không liên quan'], 2, 'Tính chất hai đường thẳng song song: cặp góc so le trong bằng nhau.'),
+      makeMathQ('Trong một tam giác cân, góc ở đỉnh bằng 80°. Mỗi góc ở đáy có số đo là?', '50°', ['40°', '80°', '100°'], 3, 'Hai góc ở đáy bằng nhau: (180° - 80°) / 2 = 50°.'),
+      makeMathQ('Số nào sau đây là số vô tỉ?', '√2', ['0,5', '-3', '4/5'], 0, '√2 ≈ 1,414213... là số thập phân vô hạn không tuần hoàn nên là số vô tỉ.'),
+      makeMathQ('Tính (2/3) + (1/6) = ?', '5/6', ['3/9', '1/2', '7/6'], 1, 'Quy đồng mẫu số 6: 4/6 + 1/6 = 5/6.'),
+    ],
+  },
+  'Lớp 8': {
+    title: 'Toán Lớp 8: Hằng đẳng thức, Định lý Pytago & Thalès',
+    description: 'Vận dụng 7 hằng đẳng thức đáng nhớ, phương trình bậc nhất, định lý Pytago và tính chất tứ giác.',
+    questions: [
+      makeMathQ('Khai triển hằng đẳng thức (a + b)² ta được kết quả nào?', 'a² + 2ab + b²', ['a² + b²', 'a² - 2ab + b²', 'a² + ab + b²'], 0, 'Bình phương của một tổng: (a + b)² = a² + 2ab + b².'),
+      makeMathQ('Một tam giác vuông có hai cạnh góc vuông là 6 cm và 8 cm. Độ dài cạnh huyền là?', '10 cm', ['14 cm', '12 cm', '7 cm'], 1, 'Theo định lý Pytago: c = √(6² + 8²) = √(36 + 64) = √100 = 10 cm.'),
+      makeMathQ('Giải phương trình bậc nhất: 3x - 9 = 0', 'x = 3', ['x = -3', 'x = 9', 'x = 1/3'], 2, '3x = 9 => x = 3.'),
+      makeMathQ('Phân tích đa thức x² - 16 thành nhân tử ta được?', '(x - 4)(x + 4)', ['(x - 4)²', '(x - 8)(x + 2)', '(x + 4)²'], 3, 'Áp dụng hiệu hai bình phương a² - b² = (a - b)(a + b).'),
+      makeMathQ('Tổng bốn góc trong một hình tứ giác lồi luôn bằng bao nhiêu độ?', '360°', ['180°', '270°', '540°'], 0, 'Tứ giác chia thành 2 tam giác nên tổng các góc là 2 × 180° = 360°.'),
+      makeMathQ('Hình bình hành có một góc vuông trở thành hình gì?', 'Hình chữ nhật', ['Hình thoi', 'Hình thang cân', 'Hình tam giác'], 1, 'Dấu hiệu nhận biết: Hình bình hành có một góc vuông là hình chữ nhật.'),
+      makeMathQ('Giá trị của biểu thức x² - 2x + 1 tại x = 11 là?', '100', ['121', '99', '120'], 2, 'x² - 2x + 1 = (x - 1)² = (11 - 1)² = 10² = 100.'),
+      makeMathQ('Đường trung bình của tam giác có độ dài đáy 14 cm thì có độ dài bằng?', '7 cm', ['28 cm', '14 cm', '10 cm'], 3, 'Đường trung bình của tam giác song song và bằng nửa cạnh đáy: 14 / 2 = 7 cm.'),
+      makeMathQ('Tìm điều kiện xác định của phân thức (x + 1) / (x - 5)?', 'x ≠ 5', ['x ≠ -1', 'x ≠ 0', 'x > 5'], 0, 'Mẫu thức phải khác 0: x - 5 ≠ 0 => x ≠ 5.'),
+      makeMathQ('Hình chóp tứ giác đều có đáy là hình gì?', 'Hình vuông', ['Tam giác đều', 'Hình thoi bất kỳ', 'Hình lục giác'], 1, 'Hình chóp tứ giác đều có đáy là hình vuông và 4 mặt bên là tam giác cân bằng nhau.'),
+    ],
+  },
+  'Lớp 9': {
+    title: 'Phương trình bậc hai, Hệ thức Vi-ét & Xác suất',
+    description: 'Luyện tập nhanh nghiệm phương trình bậc hai, định lý Vi-ét, hình học tọa độ và bài toán xác suất cơ bản.',
+    questions: [
+      ['Phương trình x² - 5x + 6 = 0 có tập nghiệm là gì?', ['{2; 3}', '{-2; -3}', '{1; 6}', '{-1; 6}'], 0, 'Ta có x² - 5x + 6 = (x - 2)(x - 3) = 0, suy ra x = 2 hoặc x = 3.'],
+      ['Theo hệ thức Vi-ét, tổng hai nghiệm x₁ + x₂ của phương trình 2x² - 7x + 3 = 0 bằng bao nhiêu?', ['7/2', '-7/2', '3/2', '7'], 0, 'Với ax² + bx + c = 0 (Δ ≥ 0), tổng hai nghiệm là x₁ + x₂ = -b/a = 7/2.'],
+      ['Giá trị của sin(30°) bằng bao nhiêu?', ['1/2', '√3/2', '√2/2', '1'], 0, 'Trong tam giác vuông có góc 30°, cạnh đối bằng nửa cạnh huyền nên sin(30°) = 1/2.'],
+      ['Gieo một con xúc xắc cân đối đồng chất một lần. Xác suất xuất hiện mặt có số chấm chẵn là?', ['1/6', '1/3', '1/2', '2/3'], 2, 'Có 3 mặt chẵn {2, 4, 6} trên tổng số 6 mặt nên xác suất là 3/6 = 1/2.'],
+      ['Diện tích hình tròn có bán kính R = 4 cm là bao nhiêu?', ['8π cm²', '16π cm²', '4π cm²', '32π cm²'], 1, 'Công thức diện tích hình tròn là S = π·R² = π·4² = 16π cm².'],
+      makeMathQ('Biệt thức Δ (Delta) của phương trình x² - 6x + 5 = 0 bằng bao nhiêu?', '16', ['56', '26', '4'], 0, 'Δ = b² - 4ac = (-6)² - 4·1·5 = 36 - 20 = 16.'),
+      makeMathQ('Căn bậc hai số học của 81 là?', '9', ['-9', '81', '3'], 1, 'Vì 9 ≥ 0 và 9² = 81 nên √81 = 9.'),
+      makeMathQ('Đồ thị hàm số y = 2x² đi qua điểm nào dưới đây?', '(2; 8)', ['(2; 4)', '(1; 4)', '(-2; -8)'], 2, 'Khi x = 2 thì y = 2 · 2² = 8.'),
+      makeMathQ('Trong một đường tròn, góc nội tiếp chắn nửa đường tròn có số đo bằng?', '90°', ['180°', '45°', '60°'], 3, 'Góc nội tiếp bằng nửa số đo cung bị chắn = 180° / 2 = 90°.'),
+      makeMathQ('Hệ phương trình x + y = 7 và x - y = 1 có nghiệm (x; y) là?', '(4; 3)', ['(3; 4)', '(5; 2)', '(6; 1)'], 1, 'Cộng hai vế: 2x = 8 => x = 4, suy ra y = 3.'),
+    ],
+  },
+  'Lớp 10': {
+    title: 'Toán Lớp 10: Mệnh đề, Hàm bậc hai & Vectơ',
+    description: 'Luyện tập tập hợp, bất phương trình bậc nhất hai ẩn, tọa độ vectơ và quy tắc đếm cơ bản.',
+    questions: [
+      makeMathQ('Cho hai tập hợp A = {1, 2, 3, 4} và B = {3, 4, 5}. Tập giao A ∩ B là?', '{3, 4}', ['{1, 2, 5}', '{1, 2, 3, 4, 5}', '{1, 2}'], 0, 'A ∩ B gồm các phần tử thuộc cả A và B là 3 và 4.'),
+      makeMathQ('Hoành độ đỉnh I của parabol y = x² - 4x + 5 là bao nhiêu?', 'x = 2', ['x = -2', 'x = 4', 'x = 1'], 1, 'Hoành độ đỉnh parabol là x = -b / (2a) = 4 / 2 = 2.'),
+      makeMathQ('Trong mặt phẳng Oxy, cho vectơ u = (3; 4). Độ dài |u| bằng?', '5', ['7', '25', '√7'], 2, '|u| = √(3² + 4²) = √25 = 5.'),
+      makeMathQ('Từ 4 chữ số khác nhau {1, 2, 3, 4}, có thể lập được bao nhiêu số tự nhiên có 4 chữ số đôi một khác nhau?', '24 số', ['16 số', '12 số', '4 số'], 3, 'Số hoán vị của 4 phần tử là P₄ = 4! = 4×3×2×1 = 24.'),
+      makeMathQ('Tích vô hướng của hai vectơ vuông góc khác vectơ-không luôn bằng?', '0', ['1', '-1', '90'], 0, 'u · v = |u|·|v|·cos(90°) = 0.'),
+      makeMathQ('Giá trị của sin(90°) bằng bao nhiêu?', '1', ['0', '-1', '1/2'], 1, 'Trên đường tròn lượng giác, tung độ điểm góc 90° bằng 1.'),
+      makeMathQ('Tam thức bậc hai f(x) = x² - 9 nhận giá trị âm khi x thuộc khoảng nào?', '(-3; 3)', ['(-∞; -3)', '(3; +∞)', '(-9; 9)'], 2, 'Hệ số a = 1 > 0 nên f(x) < 0 nằm giữa hai nghiệm -3 và 3.'),
+      makeMathQ('Trong mặt phẳng Oxy, tọa độ trung điểm I của đoạn thẳng AB với A(2; 6) và B(4; 2) là?', 'I(3; 4)', ['I(6; 8)', 'I(1; 2)', 'I(2; 4)'], 3, 'I = ((2+4)/2 ; (6+2)/2) = (3; 4).'),
+      makeMathQ('Số tập con gồm 2 phần tử lấy từ tập có 5 phần tử (tổ hợp C²₅) bằng bao nhiêu?', '10', ['20', '25', '5'], 0, 'C²₅ = (5 × 4) / 2 = 10.'),
+      makeMathQ('Phủ định của mệnh đề "∀x ∈ ℝ, x² ≥ 0" là mệnh đề nào?', '∃x ∈ ℝ, x² < 0', ['∀x ∈ ℝ, x² < 0', '∃x ∈ ℝ, x² ≥ 0', '∀x ∈ ℝ, x² = 0'], 1, 'Phủ định của ∀ là ∃ và phủ định của ≥ là <.'),
+    ],
+  },
+  'Lớp 11': {
+    title: 'Toán Lớp 11: Lượng giác, Cấp số & Đạo hàm cơ bản',
+    description: 'Ôn tập công thức lượng giác, cấp số cộng, cấp số nhân, giới hạn dãy số và đạo hàm hàm sơ cấp.',
+    questions: [
+      makeMathQ('Đạo hàm của hàm số y = x³ là biểu thức nào?', '3x²', ['x²', '3x', 'x³/3'], 0, 'Công thức (xⁿ)\' = n·xⁿ⁻¹ cho (x³)\' = 3x².'),
+      makeMathQ('Cho cấp số cộng có số hạng đầu u₁ = 3 và công sai d = 4. Số hạng u₅ bằng?', '19', ['15', '23', '16'], 1, 'u₅ = u₁ + 4d = 3 + 4×4 = 19.'),
+      makeMathQ('Cho cấp số nhân có u₁ = 2 và công bội q = 3. Số hạng u₄ bằng?', '54', ['18', '162', '24'], 2, 'u₄ = u₁ · q³ = 2 · 3³ = 2 · 27 = 54.'),
+      makeMathQ('Giá trị của giới hạn lim(n→+∞) (2n + 1)/(n + 3) bằng?', '2', ['1/3', '0', '+∞'], 3, 'Chia tử và mẫu cho n: lim (2 + 1/n)/(1 + 3/n) = 2/1 = 2.'),
+      makeMathQ('Đạo hàm của hàm số y = sin(x) là?', 'cos(x)', ['-cos(x)', 'sin(x)', '-sin(x)'], 0, '(sin x)\' = cos x.'),
+      makeMathQ('Nghiệm của phương trình cos(x) = 1 là?', 'x = k2π (k ∈ ℤ)', ['x = π/2 + k2π', 'x = π + k2π', 'x = kπ'], 1, 'cos(x) = 1 tại các điểm 0, ±2π, ±4π... tức x = k2π.'),
+      makeMathQ('Giá trị của log₂(16) bằng bao nhiêu?', '4', ['8', '2', '3'], 2, 'Vì 2⁴ = 16 nên log₂(16) = 4.'),
+      makeMathQ('Trong không gian, hai đường thẳng phân biệt cùng vuông góc với một mặt phẳng thì chúng?', 'Song song với nhau', ['Vuông góc với nhau', 'Cắt nhau tại 1 điểm', 'Chéo nhau'], 3, 'Hai đường thẳng phân biệt cùng vuông góc với một mặt phẳng thì song song.'),
+      makeMathQ('Đạo hàm của hàm số y = eˣ tại điểm x = 0 bằng bao nhiêu?', '1', ['0', 'e', 'eˣ'], 0, '(eˣ)\' = eˣ, thay x = 0 được e⁰ = 1.'),
+      makeMathQ('Cho biết P(A) = 0,4 và P(B) = 0,5 với A, B là hai biến cố độc lập. Xác suất P(A ∩ B) bằng?', '0,2', ['0,9', '0,1', '0,45'], 1, 'Với hai biến cố độc lập: P(A ∩ B) = P(A) · P(B) = 0,4 × 0,5 = 0,2.'),
+    ],
+  },
+  'Lớp 12': {
+    title: 'Toán Lớp 12: Cực trị, Tích phân & Hình học Oxyz',
+    description: 'Luyện đề trọng tâm lớp 12: tính đơn điệu hàm số, nguyên hàm – tích phân, logarit và tọa độ Oxyz.',
+    questions: [
+      makeMathQ('Nguyên hàm của hàm số f(x) = 2x là họ hàm số nào?', 'x² + C', ['2 + C', '2x² + C', 'x³/3 + C'], 0, 'Vì (x²)\' = 2x nên ∫2x dx = x² + C.'),
+      makeMathQ('Tích phân từ 0 đến 2 của hàm số f(x) = 3x² dx bằng bao nhiêu?', '8', ['4', '6', '12'], 1, 'Nguyên hàm là x³, thế cận từ 0 đến 2 được 2³ - 0³ = 8.'),
+      makeMathQ('Hàm số y = x³ - 3x đạt cực tiểu tại điểm x bằng?', 'x = 1', ['x = -1', 'x = 0', 'x = 3'], 2, 'y\' = 3x² - 3 = 0 => x = ±1; y\'\'(1) = 6 > 0 nên đạt cực tiểu tại x = 1.'),
+      makeMathQ('Trong không gian Oxyz, phương trình mặt phẳng (Oxy) là?', 'z = 0', ['x = 0', 'y = 0', 'x + y = 0'], 3, 'Mọi điểm nằm trên mặt phẳng (Oxy) đều có cao độ z = 0.'),
+      makeMathQ('Tập xác định của hàm số logarit y = ln(x - 2) là?', '(2; +∞)', ['[2; +∞)', 'ℝ \\ {2}', '(0; +∞)'], 0, 'Biểu thức trong logarit phải dương: x - 2 > 0 <=> x > 2.'),
+      makeMathQ('Nghiệm của phương trình mũ 3^(x - 1) = 27 là?', 'x = 4', ['x = 3', 'x = 2', 'x = 9'], 1, '27 = 3³, suy ra x - 1 = 3 => x = 4.'),
+      makeMathQ('Thể tích khối cầu có bán kính R được tính bằng công thức nào?', 'V = (4/3)πR³', ['V = 4πR²', 'V = πR³', 'V = (1/3)πR²h'], 2, 'Công thức chuẩn thể tích khối cầu là V = (4/3)πR³.'),
+      makeMathQ('Trong không gian Oxyz, mặt phẳng 2x - y + 3z - 5 = 0 có một vectơ pháp tuyến là?', 'n = (2; -1; 3)', ['n = (2; 1; 3)', 'n = (-1; 3; -5)', 'n = (2; -1; -5)'], 3, 'Hệ số đứng trước x, y, z chính là tọa độ vectơ pháp tuyến: (2; -1; 3).'),
+      makeMathQ('Đồ thị hàm số y = (2x + 1)/(x - 1) có tiệm cận ngang là đường thẳng nào?', 'y = 2', ['x = 1', 'y = 1', 'x = 2'], 0, 'Giới hạn khi x → ±∞ của (2x+1)/(x-1) là 2/1 = 2, suy ra TCN là y = 2.'),
+      makeMathQ('Cho mẫu số liệu ghép nhóm có phương sai s² = 9. Độ lệch chuẩn s bằng bao nhiêu?', '3', ['81', '4,5', '9'], 1, 'Độ lệch chuẩn là căn bậc hai của phương sai: s = √9 = 3.'),
+    ],
+  },
+  'Người lớn (18+)': {
+    title: 'Toán Ứng Dụng: Xác suất, Thống kê & Lãi suất thực tiễn',
+    description: 'Ứng dụng toán học trong phân tích dữ liệu, lãi kép, kỳ vọng rủi ro và tối ưu hóa quyết định.',
+    questions: [
+      makeMathQ('Gửi tiết kiệm 100 triệu đồng với lãi suất kép 10%/năm. Sau 2 năm, tổng số tiền nhận được là bao nhiêu?', '121 triệu đồng', ['120 triệu đồng', '110 triệu đồng', '122 triệu đồng'], 0, 'A = 100 × (1 + 0,1)² = 100 × 1,21 = 121 triệu đồng.'),
+      makeMathQ('Trong phân tích dữ liệu, giá trị "Trung vị" (Median) có ưu thế gì so với "Trung bình cộng" (Mean)?', 'Ít bị ảnh hưởng bởi các giá trị ngoại lai cực đoan (Outliers)', ['Luôn lớn hơn trung bình cộng', 'Chỉ tính được cho dữ liệu dạng chữ', 'Bỏ qua thứ tự sắp xếp dữ liệu'], 1, 'Một vài giá trị quá lớn làm lệch Mean mạnh nhưng hầu như không làm lệch Median.'),
+      makeMathQ('Quy tắc 72 ước tính nhanh số năm để khoản đầu tư tăng gấp đôi là lấy 72 chia cho lãi suất (%/năm). Với lãi suất 8%/năm, mất khoảng bao lâu để gấp đôi?', '9 năm', ['6 năm', '12 năm', '16 năm'], 2, '72 / 8 = 9 năm.'),
+      makeMathQ('Một trò chơi có 20% cơ hội thắng 500k và 80% cơ hội được 0đ. Giá trị kỳ vọng (Expected Value) mỗi lượt là?', '100k', ['250k', '50k', '400k'], 3, 'EV = 0,2 × 500k + 0,8 × 0 = 100k.'),
+      makeMathQ('Nếu giá cổ phiếu giảm 50% rồi sau đó tăng lại 50%, giá cuối cùng bằng bao nhiêu % giá ban đầu?', '75%', ['100%', '90%', '50%'], 0, '100 × 0,5 = 50; 50 × 1,5 = 75 (tức giảm ròng 25%).'),
+      makeMathQ('Trong xác suất Bayes, xác suất có điều kiện P(A|B) biểu thị điều gì?', 'Xác suất xảy ra biến cố A khi biết biến cố B đã xảy ra', ['Xác suất A và B không bao giờ xảy ra', 'Tổng xác suất của A và B', 'Xác suất A xảy ra trước B'], 1, 'P(A|B) đo khả năng A đúng dưới điều kiện đã có bằng chứng B.'),
+      makeMathQ('Hệ số tương quan Pearson (r) nằm trong đoạn giá trị nào?', 'Từ -1 đến +1', ['Từ 0 đến 100', 'Từ 0 đến +∞', 'Từ -10 đến +10'], 2, 'r = +1 là tương quan thuận tuyệt đối, r = -1 là nghịch tuyệt đối, r = 0 là không tương quan tuyến tính.'),
+      makeMathQ('Một công ty có chi phí cố định 20 triệu, chi phí biến đổi 50k/sản phẩm, giá bán 150k/sản phẩm. Điểm hòa vốn là bao nhiêu sản phẩm?', '200 sản phẩm', ['100 sản phẩm', '400 sản phẩm', '133 sản phẩm'], 3, 'Lãi gộp mỗi SP = 150k - 50k = 100k. Hòa vốn = 20.000k / 100k = 200 sản phẩm.'),
+      makeMathQ('Trong phân phối chuẩn (Normal Distribution), khoảng ±1 độ lệch chuẩn quanh trung bình chứa xấp xỉ bao nhiêu % dữ liệu?', 'Khoảng 68%', ['Khoảng 95%', 'Khoảng 50%', 'Khoảng 99,7%'], 0, 'Quy tắc thực nghiệm 68–95–99,7 cho biết ±1σ chứa ~68,2% dữ liệu.'),
+      makeMathQ('Để tối ưu hóa một hàm chi phí nhiều biến trong Học máy, thuật toán Gradient Descent bước theo hướng nào?', 'Ngược hướng vectơ Gradient (hướng giảm nhanh nhất)', ['Cùng hướng vectơ Gradient', 'Ngẫu nhiên không dùng đạo hàm', 'Vuông góc với tiếp tuyến trục Ox'], 1, 'Gradient chỉ hướng tăng nhanh nhất, nên muốn cực tiểu hóa chi phí ta đi ngược dấu Gradient.'),
+    ],
+  },
+};
