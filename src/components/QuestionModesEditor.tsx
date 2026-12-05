@@ -418,7 +418,7 @@ export function QuestionModesEditor({
             </h5>
           </div>
           <p className="text-xs text-slate-600">
-            AI sẽ đối chiếu toàn bộ câu hỏi đã có trong kho EDU LMT cho môn <strong>{subject}</strong> ({gradeLevel}) và chỉ trả về các câu hỏi mới hoàn toàn.
+            AI sẽ đối chiếu toàn bộ câu hỏi đã có trong kho TriThức Quest cho môn <strong>{subject}</strong> ({gradeLevel}) và chỉ trả về các câu hỏi mới hoàn toàn.
           </p>
 
           {aiError && (

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ClipboardEvent, DragEvent, KeyboardEvent, MouseEvent, SyntheticEvent } from 'react';
 
 export const NO_COPY_PASTE_MESSAGE =
-  'Chế độ bảo vệ EDU LMT: Cấm sao chép (Copy) và dán (Paste) nội dung câu hỏi.';
+  'Chế độ bảo vệ TriThức Quest: Cấm sao chép (Copy) và dán (Paste) nội dung câu hỏi.';
 
 export function useNoCopyPasteGuard(active = true) {
   const [warning, setWarning] = useState<string | null>(null);

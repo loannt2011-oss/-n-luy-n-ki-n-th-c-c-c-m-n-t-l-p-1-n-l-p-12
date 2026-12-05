@@ -1132,7 +1132,7 @@ export default function LearningArena({
         <div className="bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold text-blue-700 tracking-wide">
-              Học Tập Qua Trò Chơi Blooket & Wayground · EDU LMT
+              Học Tập Qua Trò Chơi Blooket & Wayground · TriThức Quest
             </p>
             <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900 text-balance">
               12 Chế độ Game Học tập cho Mọi Môn & Mọi Lứa tuổi
@@ -1418,7 +1418,7 @@ export default function LearningArena({
                         {lesson.subject} · {lesson.gradeLevel}
                       </span>
                       <span className="text-slate-400 whitespace-nowrap">
-                        {lesson.isSystem ? 'Chuẩn EDU LMT' : `GV: ${lesson.creatorName}`}
+                        {lesson.isSystem ? 'Chuẩn TriThức Quest' : `GV: ${lesson.creatorName}`}
                       </span>
                     </div>
 
@@ -2363,7 +2363,7 @@ export default function LearningArena({
           {!token ? (
             <div className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-blue-900">
               <span>
-                Bạn đang trải nghiệm nhanh không cần đăng nhập. Đăng nhập hoặc tạo tài khoản Học sinh để lưu điểm lên Bảng xếp hạng EDU LMT.
+                Bạn đang trải nghiệm nhanh không cần đăng nhập. Đăng nhập hoặc tạo tài khoản Học sinh để lưu điểm lên Bảng xếp hạng TriThức Quest.
               </span>
               {onRequestLogin && (
                 <button
@@ -2381,7 +2381,7 @@ export default function LearningArena({
               {submittingAttempt
                 ? 'Đang lưu kết quả & cộng Xu lên máy chủ...'
                 : attemptSaved
-                ? `Kết quả đã được ghi nhận vào Bảng xếp hạng EDU LMT${
+                ? `Kết quả đã được ghi nhận vào Bảng xếp hạng TriThức Quest${
                     lastCoinsEarned > 0
                       ? ` · Nhận +${lastCoinsEarned} Xu${lastCoinsDoubled ? ' (x2 Thẻ Xu!)' : ''}`
                       : ''

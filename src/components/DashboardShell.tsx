@@ -11,6 +11,7 @@ import {
   Crown,
   KeyRound,
   LogOut,
+  Monitor,
   Plus,
   RefreshCw,
   Search,
@@ -24,6 +25,7 @@ import {
   ApiError,
   attemptRoleEscalationGuardCheck,
   createInvite,
+  equipShopItem,
   fetchAdminOverview,
   fetchCurrentSession,
   fetchInvites,
@@ -33,7 +35,13 @@ import {
   updateProfileName,
   updateUserStatus,
 } from '../lib/api';
-import { FRAME_STYLES, MASCOT_LABELS, TITLE_LABELS, resolveScenicTheme } from '../lib/shopThemes';
+import {
+  FRAME_STYLES,
+  K12_SCREEN_SWITCHER_THEMES,
+  MASCOT_LABELS,
+  TITLE_LABELS,
+  resolveScenicTheme,
+} from '../lib/shopThemes';
 import type {
   AdminOverviewData,
   AuthLogItem,
@@ -179,6 +187,7 @@ export default function DashboardShell({
   // Profile & security guard check
   const [profileName, setProfileName] = useState(user.fullName);
   const [savingProfile, setSavingProfile] = useState(false);
+  const [switchingScreenId, setSwitchingScreenId] = useState<string | null>(null);
   const [guardCheckResult, setGuardCheckResult] = useState<string | null>(null);
   const [runningGuardCheck, setRunningGuardCheck] = useState(false);
 
@@ -400,6 +409,21 @@ export default function DashboardShell({
     window.setTimeout(() => setCopiedCode(null), 2000);
   }
 
+  async function handleSwitchK12Screen(themeId: string) {
+    if (switchingScreenId || user.activeThemeId === themeId) return;
+    setSwitchingScreenId(themeId);
+    setBannerError(null);
+    try {
+      const res = await equipShopItem(token, themeId, true);
+      onUserUpdated(res.user);
+      setBannerSuccess(res.message);
+    } catch (err) {
+      setBannerError(err instanceof Error ? err.message : 'Không thể chuyển màn hình.');
+    } finally {
+      setSwitchingScreenId(null);
+    }
+  }
+
   const activeNavLabel = navItems.find((item) => item.id === activeTab)?.label ?? 'Bảng điều khiển';
   const activeTheme = resolveScenicTheme(user.activeThemeId);
   const activeFrame = user.activeFrameId ? FRAME_STYLES[user.activeFrameId] : null;
@@ -414,13 +438,14 @@ export default function DashboardShell({
       {/* Equipped Scenic Wallpaper Backdrop */}
       <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <img
+          key={activeTheme.id}
           src={activeTheme.imageUrl}
           alt=""
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center transition-opacity duration-500"
+          className="k12-scenic-enter w-full h-full object-cover object-center"
         />
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 transition-colors duration-500"
           style={{ background: activeTheme.overlayGradient }}
         />
       </div>
@@ -429,8 +454,8 @@ export default function DashboardShell({
       <aside className="relative z-10 w-full lg:w-64 shrink-0 bg-white/92 backdrop-blur-md border-b lg:border-b-0 lg:border-r border-slate-200/80 flex flex-col justify-between">
         <div>
           <div className="h-16 px-6 border-b border-slate-200 flex items-center justify-between">
-            <span className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap">
-              EDU LMT
+            <span className="font-display text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap">
+              TriThức Quest
             </span>
             <button
               type="button"
@@ -518,25 +543,75 @@ export default function DashboardShell({
           </nav>
         </div>
 
-        <div className="hidden lg:block p-4 border-t border-slate-200/80">
-          <div className="text-xs text-slate-500 space-y-1">
-            <p className="font-medium text-slate-700">Hình nền đang dùng</p>
-            <p className="truncate">{activeTheme.label}</p>
+        <div className="hidden lg:block p-4 border-t border-slate-200/80 space-y-2.5">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-semibold text-slate-700 inline-flex items-center gap-1.5">
+              <Monitor className="w-3.5 h-3.5 text-blue-700" />
+              Màn hình Lớp 1–12
+            </span>
+            <button
+              type="button"
+              onClick={() => setActiveTab('shop')}
+              className="text-[11px] font-semibold text-blue-700 hover:underline cursor-pointer"
+            >
+              Thêm nền
+            </button>
           </div>
+          <div className="grid grid-cols-2 gap-1.5">
+            {K12_SCREEN_SWITCHER_THEMES.map((theme) => {
+              const isSelected = activeTheme.id === theme.id;
+              return (
+                <button
+                  key={theme.id}
+                  type="button"
+                  disabled={switchingScreenId === theme.id}
+                  onClick={() => void handleSwitchK12Screen(theme.id)}
+                  className={`px-2 py-1.5 text-[11px] font-semibold rounded-lg border text-center transition-colors cursor-pointer disabled:opacity-60 ${
+                    isSelected
+                      ? 'bg-slate-900 text-white border-slate-900'
+                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  {theme.shortTag}
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-[11px] text-slate-500 truncate">{activeTheme.label}</p>
         </div>
       </aside>
 
       {/* Main Content Area */}
       <div className="relative z-10 flex-1 min-w-0 flex flex-col">
         {/* Top Breadcrumb Bar */}
-        <header className="h-16 bg-white/88 backdrop-blur-md border-b border-slate-200/80 px-6 flex items-center justify-between gap-6">
+        <header className="h-16 bg-white/88 backdrop-blur-md border-b border-slate-200/80 px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-sm text-slate-500 min-w-0">
-            <span className="font-medium text-slate-900 whitespace-nowrap">EDU LMT</span>
+            <span className="font-semibold text-slate-900 whitespace-nowrap">TriThức Quest</span>
             <span aria-hidden="true">/</span>
             <span className="truncate">{activeNavLabel}</span>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="hidden xl:inline-flex items-center gap-1 p-1 bg-slate-100 border border-slate-200 rounded-lg">
+              {K12_SCREEN_SWITCHER_THEMES.map((theme) => {
+                const isSelected = activeTheme.id === theme.id;
+                return (
+                  <button
+                    key={theme.id}
+                    type="button"
+                    disabled={switchingScreenId === theme.id}
+                    onClick={() => void handleSwitchK12Screen(theme.id)}
+                    className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                      isSelected
+                        ? 'bg-white text-slate-900 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {theme.shortTag}
+                  </button>
+                );
+              })}
+            </div>
             <button
               type="button"
               onClick={() => setActiveTab('shop')}
@@ -1223,7 +1298,7 @@ export default function DashboardShell({
                 <div>
                   <p className="text-xs text-slate-500">Người mời / Liên kết</p>
                   <p className="mt-1 text-sm font-semibold text-slate-900">
-                    {inviter ? `${inviter.fullName} (${ROLE_LABEL[inviter.role]})` : 'EDU LMT'}
+                    {inviter ? `${inviter.fullName} (${ROLE_LABEL[inviter.role]})` : 'TriThức Quest'}
                   </p>
                   {inviter && <p className="font-mono text-xs text-slate-500">@{inviter.username}</p>}
                 </div>
@@ -1232,7 +1307,7 @@ export default function DashboardShell({
               <section className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="font-display text-base font-bold text-slate-900">
-                    Sẵn sàng luyện tập 10 môn học
+                    Sẵn sàng luyện tập 13 môn học Lớp 1–12
                   </h2>
                   <p className="mt-1 text-xs text-slate-600">
                     Bạn đã hoàn thành {myAttempts.length} lượt đấu trường Wayground & Blooket.

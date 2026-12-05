@@ -340,7 +340,7 @@ function startActiveMatch(room: ArenaRoom, spawnBotIfSolo: boolean): void {
       id: botId,
       userId: null,
       name: botName,
-      roleLabel: 'Đối thủ Bot EDU LMT (Tự động ghép sau 30s)',
+      roleLabel: 'Đối thủ Bot TriThức Quest (Tự động ghép sau 30s)',
       isBot: true,
       connected: true,
       ws: null,

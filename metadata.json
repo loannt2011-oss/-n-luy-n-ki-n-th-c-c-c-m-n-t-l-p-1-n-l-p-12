@@ -1,6 +1,6 @@
 {
-  "name": "EDU LMT",
-  "description": "Hệ thống đăng ký, xác thực mã vai trò Owner, Giáo viên, Phụ huynh và Học sinh với kiểm tra phía máy chủ và nhật ký xác thực EDU LMT.",
+  "name": "TriThức Quest",
+  "description": "TriThức Quest: Nền tảng học tập qua trò chơi Blooket & Wayground cho học sinh Lớp 1 đến Lớp 12 với 13 môn học, Coding, Robotics, Đấu trường Online và Gia sư AI.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

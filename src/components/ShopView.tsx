@@ -232,7 +232,7 @@ export default function ShopView({
       <section className="bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
           <div className="flex items-center gap-2 text-xs text-slate-500">
-            <span>Cửa hàng Đổi Thưởng EDU LMT</span>
+            <span>Cửa hàng Đổi Thưởng TriThức Quest</span>
             <span aria-hidden="true">·</span>
             <span>Dùng Xu kiếm được từ Bài học & Trò chơi</span>
           </div>

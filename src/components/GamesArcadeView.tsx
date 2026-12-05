@@ -497,7 +497,7 @@ export default function GamesArcadeView({
       setRewardError(null);
 
       if (!token) {
-        setRewardMessage(`Bạn vừa đạt ${score.toLocaleString('vi-VN')} điểm! Đăng nhập để nhận thưởng Xu vào ví EDU LMT.`);
+        setRewardMessage(`Bạn vừa đạt ${score.toLocaleString('vi-VN')} điểm! Đăng nhập để nhận thưởng Xu vào ví TriThức Quest.`);
         return;
       }
 
@@ -855,7 +855,7 @@ export default function GamesArcadeView({
         {!bannerImgError && (
           <img
             src="/src/assets/images/arcade_hero_table_1796435008141.jpg"
-            alt="Khu trò chơi trí tuệ EDU LMT"
+            alt="Khu trò chơi trí tuệ TriThức Quest"
             referrerPolicy="no-referrer"
             onError={() => setBannerImgError(true)}
             className="absolute inset-0 w-full h-full object-cover object-center"
@@ -868,7 +868,7 @@ export default function GamesArcadeView({
         <div className="relative z-10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl space-y-2">
             <div className="flex items-center gap-2 text-xs text-amber-200">
-              <span>Khu Trò chơi Trí tuệ EDU LMT</span>
+              <span>Khu Trò chơi Trí tuệ TriThức Quest</span>
               <span aria-hidden="true">·</span>
               <span>4 Tựa game trực quan</span>
               <span aria-hidden="true">·</span>
@@ -993,7 +993,7 @@ export default function GamesArcadeView({
                     Thử thách Cờ Caro 5 quân liên tiếp
                   </h4>
                   <p className="text-sm text-slate-600">
-                    Bạn cầm quân xanh đi trước. Đặt đủ 5 quân liên tiếp theo hàng ngang, dọc hoặc chéo để chiến thắng Bot chiến thuật EDU LMT.
+                    Bạn cầm quân xanh đi trước. Đặt đủ 5 quân liên tiếp theo hàng ngang, dọc hoặc chéo để chiến thắng Bot chiến thuật TriThức Quest.
                   </p>
                 </div>
 
@@ -1075,7 +1075,7 @@ export default function GamesArcadeView({
                   >
                     <span>
                       {gomokuWinner === 1
-                        ? 'Chúc mừng! Bạn đã đánh bại Bot EDU LMT với hàng 5 xuất sắc!'
+                        ? 'Chúc mừng! Bạn đã đánh bại Bot TriThức Quest với hàng 5 xuất sắc!'
                         : gomokuWinner === 2
                         ? 'Bot AI đã hoàn thành 5 quân trước! Thử lại ván mới để phục thù nhé.'
                         : 'Hai bên hòa nhau trên bàn cờ!'}

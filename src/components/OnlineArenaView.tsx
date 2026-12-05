@@ -250,7 +250,7 @@ export default function OnlineArenaView({
       type: 'find_or_create_match',
       lessonId: selectedLessonId,
       gameMode: selectedMode,
-      playerName: playerName.trim() || user?.fullName || 'Chiến binh EDU LMT',
+      playerName: playerName.trim() || user?.fullName || 'Chiến binh TriThức Quest',
       token: token ?? undefined,
       forceNew,
     });
@@ -262,7 +262,7 @@ export default function OnlineArenaView({
     sendWs({
       type: 'join_room',
       roomId,
-      playerName: playerName.trim() || user?.fullName || 'Chiến binh EDU LMT',
+      playerName: playerName.trim() || user?.fullName || 'Chiến binh TriThức Quest',
       token: token ?? undefined,
     });
   }
@@ -325,7 +325,7 @@ export default function OnlineArenaView({
                     Đang chờ đối thủ trực tuyến tham gia...
                   </p>
                   <p className="text-xs text-slate-300">
-                    Nếu chưa có người chơi khác sau 30 giây, máy chủ sẽ tự động ghép đấu cùng Bot thông minh EDU LMT.
+                    Nếu chưa có người chơi khác sau 30 giây, máy chủ sẽ tự động ghép đấu cùng Bot thông minh TriThức Quest.
                   </p>
                 </div>
               </div>
@@ -400,7 +400,7 @@ export default function OnlineArenaView({
               </button>
               <div>
                 <p className="text-xs text-blue-300 font-semibold">
-                  {activeRoom.isBotMatch ? 'Đấu trường Bot EDU LMT (Sau 30s)' : 'Đấu trường PvP Trực tuyến'} ·{' '}
+                  {activeRoom.isBotMatch ? 'Đấu trường Bot TriThức Quest (Sau 30s)' : 'Đấu trường PvP Trực tuyến'} ·{' '}
                   {getArenaModeTitle(activeRoom.gameMode)}
                 </p>
                 <p className="font-display text-sm font-bold text-white truncate max-w-md">
@@ -578,7 +578,7 @@ export default function OnlineArenaView({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <p className="text-xs font-semibold text-blue-700">
-                Kết quả {activeRoom.isBotMatch ? 'Đấu với Bot EDU LMT' : 'Đấu trường PvP Online'} ·{' '}
+                Kết quả {activeRoom.isBotMatch ? 'Đấu với Bot TriThức Quest' : 'Đấu trường PvP Online'} ·{' '}
                 {getArenaModeTitle(activeRoom.gameMode)}
               </p>
               <h2 className="mt-1 font-display text-2xl font-bold text-slate-900 flex items-center gap-2">

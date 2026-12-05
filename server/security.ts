@@ -280,7 +280,7 @@ export function ensureDedicatedOwnerAccount(): void {
     `).run(
       crypto.randomUUID(),
       ownerUsername,
-      'Quản trị viên Owner EDU LMT',
+      'Quản trị viên Owner TriThức Quest',
       passwordHash,
       new Date().toISOString()
     );

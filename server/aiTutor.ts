@@ -58,7 +58,7 @@ function buildTutorSystemInstruction(input: {
   };
 
   return [
-    'Bạn là Gia sư AI chính thức của nền tảng giáo dục EDU LMT, trả lời hoàn toàn bằng tiếng Việt chuẩn mực, thân thiện và khuyến khích tư duy.',
+    'Bạn là Gia sư AI chính thức của nền tảng giáo dục TriThức Quest, trả lời hoàn toàn bằng tiếng Việt chuẩn mực, thân thiện và khuyến khích tư duy.',
     `Môn học trọng tâm hiện tại: ${input.subject || 'Đa môn & STEM'}.`,
     gradeNote,
     `Chế độ hướng dẫn: ${modeDirective[input.mode]}`,
@@ -174,7 +174,7 @@ export async function generateQuizQuestionsWithAi(input: {
         contents: prompt,
         config: {
           systemInstruction:
-            'Bạn là chuyên gia biên soạn đề thi & học liệu EDU LMT. Trả về mảng JSON các câu hỏi trắc nghiệm mới hoàn toàn, không trùng lặp.',
+            'Bạn là chuyên gia biên soạn đề thi & học liệu TriThức Quest. Trả về mảng JSON các câu hỏi trắc nghiệm mới hoàn toàn, không trùng lặp.',
           responseMimeType: 'application/json',
           responseSchema: {
             type: Type.ARRAY,

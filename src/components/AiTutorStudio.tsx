@@ -108,7 +108,7 @@ export default function AiTutorStudio({ initialContext }: AiTutorStudioProps) {
     {
       role: 'assistant',
       content:
-        'Xin chào! Mình là Gia sư AI của EDU LMT. Bạn có thể chọn môn học (Coding & Lập trình, Robotics & IoT, Trí tuệ nhân tạo hoặc bất kỳ môn phổ thông nào) cùng khối lớp từ Lớp 1 đến Lớp 12 để bắt đầu học 1-kèm-1 ngay bây giờ.',
+        'Xin chào! Mình là Gia sư AI của TriThức Quest. Bạn có thể chọn môn học (Coding & Lập trình, Robotics & IoT, Trí tuệ nhân tạo hoặc bất kỳ môn phổ thông nào) cùng khối lớp từ Lớp 1 đến Lớp 12 để bắt đầu học 1-kèm-1 ngay bây giờ.',
     },
   ]);
   const [sending, setSending] = useState(false);
@@ -182,7 +182,7 @@ export default function AiTutorStudio({ initialContext }: AiTutorStudioProps) {
       <div className="bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <p className="text-xs font-semibold text-blue-700 tracking-wide">
-            Phòng Học Cá Nhân Hóa · Học Cùng Gia Sư AI EDU LMT
+            Phòng Học Cá Nhân Hóa · Học Cùng Gia Sư AI TriThức Quest
           </p>
           <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900 text-balance">
             Học Coding, Robotics, Lập trình & mọi môn học với Gia sư AI
