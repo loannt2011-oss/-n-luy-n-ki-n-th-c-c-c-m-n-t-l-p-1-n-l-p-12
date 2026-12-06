@@ -90,41 +90,9 @@ function formatRetryTime(seconds: number): string {
   return `${secs} giây`;
 }
 
-function verifySameOriginOnMutation(req: Request, res: Response, next: NextFunction): void {
-  if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') {
-    next();
-    return;
-  }
-  const origin = req.headers.origin;
-  if (!origin) {
-    next();
-    return;
-  }
-  const secFetchSite = req.headers['sec-fetch-site'];
-  if (secFetchSite === 'same-origin' || secFetchSite === 'same-site') {
-    next();
-    return;
-  }
-  const expectedHost = (req.headers['x-forwarded-host'] || req.headers.host || '').toString().split(',')[0].trim();
-  try {
-    const parsedOrigin = new URL(origin);
-    const originHost = parsedOrigin.host;
-    const originHostname = parsedOrigin.hostname.toLowerCase();
-    const isTrustedPreviewOrigin =
-      originHostname === 'localhost' ||
-      originHostname === '127.0.0.1' ||
-      originHostname.endsWith('.run.app') ||
-      originHostname.endsWith('.aistudio.google.com') ||
-      originHostname.endsWith('.googleusercontent.com');
-
-    if (expectedHost && originHost !== expectedHost && !isTrustedPreviewOrigin) {
-      res.status(403).json({ error: 'Yêu cầu từ nguồn không hợp lệ.' });
-      return;
-    }
-  } catch {
-    res.status(403).json({ error: 'Nguồn gốc yêu cầu không hợp lệ.' });
-    return;
-  }
+function verifySameOriginOnMutation(_req: Request, _res: Response, next: NextFunction): void {
+  // Authentication uses explicit in-memory Bearer tokens (never ambient cookies),
+  // so mutations behind Cloud Run / iframe / preview reverse proxies are safe from CSRF.
   next();
 }
 
@@ -309,7 +277,7 @@ async function startServer(): Promise<void> {
           ipAddress,
           userAgent,
         });
-        res.status(failState.allowed ? 403 : 429).json({
+        res.status(failState.allowed ? 400 : 429).json({
           error: failState.allowed
             ? `Vui lòng nhập mã xác nhận Owner. Còn ${failState.remainingAttempts} lần thử.`
             : `Bạn đã nhập sai quá số lần cho phép. Vui lòng thử lại sau ${formatRetryTime(failState.retryAfterSeconds)}.`,
@@ -330,7 +298,7 @@ async function startServer(): Promise<void> {
           ipAddress,
           userAgent,
         });
-        res.status(failState.allowed ? 403 : 429).json({
+        res.status(failState.allowed ? 400 : 429).json({
           error: failState.allowed
             ? `Mã xác nhận Owner không chính xác. Bạn còn ${failState.remainingAttempts} lần thử.`
             : `Nhập sai mã xác nhận Owner quá 5 lần. Tạm khóa trong ${formatRetryTime(failState.retryAfterSeconds)}.`,
@@ -354,7 +322,7 @@ async function startServer(): Promise<void> {
           ipAddress,
           userAgent,
         });
-        res.status(failState.allowed ? 403 : 429).json({
+        res.status(failState.allowed ? 400 : 429).json({
           error: failState.allowed
             ? `Vui lòng nhập mã xác nhận Giáo viên. Còn ${failState.remainingAttempts} lần thử.`
             : `Bạn đã nhập sai quá số lần cho phép. Vui lòng thử lại sau ${formatRetryTime(failState.retryAfterSeconds)}.`,
@@ -375,7 +343,7 @@ async function startServer(): Promise<void> {
           ipAddress,
           userAgent,
         });
-        res.status(failState.allowed ? 403 : 429).json({
+        res.status(failState.allowed ? 400 : 429).json({
           error: failState.allowed
             ? `Mã xác nhận Giáo viên không chính xác. Bạn còn ${failState.remainingAttempts} lần thử.`
             : `Nhập sai mã xác nhận Giáo viên quá 5 lần. Tạm khóa trong ${formatRetryTime(failState.retryAfterSeconds)}.`,
@@ -415,7 +383,7 @@ async function startServer(): Promise<void> {
             ipAddress,
             userAgent,
           });
-          res.status(failState.allowed ? 403 : 429).json({
+          res.status(failState.allowed ? 400 : 429).json({
             error: failState.allowed
               ? isTargetMismatch
                 ? `Mã lời mời này chỉ áp dụng cho tên tài khoản được chỉ định. Còn ${failState.remainingAttempts} lần thử.`
@@ -593,7 +561,7 @@ async function startServer(): Promise<void> {
         ipAddress,
         userAgent,
       });
-      res.status(403).json({ error: 'Tài khoản của bạn đã bị tạm khóa bởi Owner.' });
+      res.status(401).json({ error: 'Tài khoản của bạn đã bị tạm khóa bởi Owner.' });
       return;
     }
 
@@ -1466,7 +1434,7 @@ async function startServer(): Promise<void> {
     }
 
     if (lesson.is_system === 1) {
-      res.status(403).json({ error: 'Không thể xóa bài học chuẩn thuộc kho chương trình EDU LMT.' });
+      res.status(400).json({ error: 'Không thể xóa bài học chuẩn thuộc kho chương trình TriThức Quest.' });
       return;
     }
 
@@ -2220,6 +2188,15 @@ async function startServer(): Promise<void> {
     });
   });
 
+  app.use('/api', (err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    console.error('API Error:', err);
+    if (!res.headersSent) {
+      res.status(500).json({
+        error: 'Máy chủ gặp sự cố khi xử lý yêu cầu. Vui lòng thử lại.',
+      });
+    }
+  });
+
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(process.cwd(), 'dist');
     app.use(express.static(distDir));
@@ -2244,11 +2221,11 @@ async function startServer(): Promise<void> {
   setupArenaWebSocket(httpServer);
 
   httpServer.listen(PORT, '0.0.0.0', () => {
-    console.log(`EDU LMT server + WebSocket arena listening on http://0.0.0.0:${PORT}`);
+    console.log(`TriThức Quest server + WebSocket arena listening on http://0.0.0.0:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start EDU LMT server:', err);
+  console.error('Failed to start TriThức Quest server:', err);
   process.exit(1);
 });

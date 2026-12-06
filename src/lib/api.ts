@@ -66,10 +66,16 @@ async function request<T>(
 
   const data = (await response.json().catch(() => ({}))) as Record<string, unknown>;
   if (!response.ok) {
+    let fallbackMessage = 'Đã xảy ra lỗi khi kết nối máy chủ.';
+    if (response.status === 502 || response.status === 503 || response.status === 504) {
+      fallbackMessage = 'Máy chủ đang khởi động lại, vui lòng thử lại sau vài giây.';
+    } else if (response.status === 403) {
+      fallbackMessage = 'Yêu cầu chưa được phép (HTTP 403). Vui lòng tải lại trang và thử lại.';
+    }
     const message =
       typeof data.error === 'string' && data.error.length > 0
         ? data.error
-        : 'Đã xảy ra lỗi khi kết nối máy chủ.';
+        : fallbackMessage;
     throw new ApiError(message, response.status, {
       remainingAttempts: typeof data.remainingAttempts === 'number' ? data.remainingAttempts : undefined,
       retryAfterSeconds: typeof data.retryAfterSeconds === 'number' ? data.retryAfterSeconds : undefined,
