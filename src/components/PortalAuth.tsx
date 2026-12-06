@@ -4,7 +4,6 @@ import {
   AlertTriangle,
   ArrowRight,
   BookOpen,
-  CheckCircle2,
   Coins,
   Eye,
   EyeOff,
@@ -21,6 +20,7 @@ import { ApiError, loginAccount, registerAccount } from '../lib/api';
 import { K12_SCREEN_SWITCHER_THEMES, resolveScenicTheme } from '../lib/shopThemes';
 import type { SafeUser, UserRole } from '../types';
 import AiTutorStudio from './AiTutorStudio';
+import BrandLogo from './BrandLogo';
 import GamesArcadeView from './GamesArcadeView';
 import LearningArena from './LearningArena';
 import ShopView from './ShopView';
@@ -71,6 +71,7 @@ export default function PortalAuth({ onAuthenticated }: PortalAuthProps) {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [verificationCode, setVerificationCode] = useState('');
+  const [inviteCode, setInviteCode] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showVerificationCode, setShowVerificationCode] = useState(false);
   const [imageError, setImageError] = useState(false);
@@ -102,6 +103,7 @@ export default function PortalAuth({ onAuthenticated }: PortalAuthProps) {
     setSelectedRole(nextRole);
     setErrorMessage(null);
     setVerificationCode('');
+    setInviteCode('');
   }
 
   function handleModeChange(nextMode: AuthMode) {
@@ -118,7 +120,24 @@ export default function PortalAuth({ onAuthenticated }: PortalAuthProps) {
     e.preventDefault();
     setErrorMessage(null);
 
+    const trimmedFullName = fullName.trim();
+    const trimmedUsername = username.trim();
+
     if (mode === 'register') {
+      if (trimmedFullName.length < 2 || trimmedFullName.length > 80) {
+        setErrorMessage('Họ và tên phải có từ 2 đến 80 ký tự.');
+        return;
+      }
+      if (!/^[a-zA-Z0-9._@-]{3,80}$/.test(trimmedUsername)) {
+        setErrorMessage(
+          'Tên tài khoản hoặc email chỉ gồm chữ không dấu, số, @, dấu chấm, gạch dưới (_) hoặc gạch ngang (-), dài từ 3 ký tự.'
+        );
+        return;
+      }
+      if (password.length < 6) {
+        setErrorMessage('Mật khẩu cần tối thiểu 6 ký tự.');
+        return;
+      }
       if (password !== confirmPassword) {
         setErrorMessage('Mật khẩu xác nhận không khớp.');
         return;
@@ -137,17 +156,18 @@ export default function PortalAuth({ onAuthenticated }: PortalAuthProps) {
     try {
       if (mode === 'register') {
         const res = await registerAccount({
-          fullName: fullName.trim(),
-          username: username.trim(),
+          fullName: trimmedFullName,
+          username: trimmedUsername,
           password,
           role: selectedRole,
           verificationCode:
             selectedRole === 'OWNER' || selectedRole === 'TEACHER' ? verificationCode.trim() : undefined,
+          inviteCode: selectedRole === 'STUDENT' && inviteCode.trim() ? inviteCode.trim() : undefined,
         });
         onAuthenticated(res.token, res.user);
       } else {
         const res = await loginAccount({
-          identifier: username.trim(),
+          identifier: trimmedUsername,
           password,
         });
         onAuthenticated(res.token, res.user);
@@ -186,9 +206,10 @@ export default function PortalAuth({ onAuthenticated }: PortalAuthProps) {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="font-display text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
           >
-            TriThức Quest
+            <BrandLogo size="sm" />
+            <span>TriThức Quest</span>
           </a>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
@@ -472,26 +493,42 @@ export default function PortalAuth({ onAuthenticated }: PortalAuthProps) {
 
                     <div>
                       <label htmlFor="username" className="block text-sm font-medium text-slate-800 mb-1.5">
-                        Tên tài khoản
+                        Tên tài khoản hoặc Email
                       </label>
                       <input
                         id="username"
                         type="text"
                         required
                         minLength={mode === 'register' ? 3 : 2}
-                        maxLength={40}
-                        pattern={mode === 'register' ? '[a-zA-Z0-9._-]{3,40}' : undefined}
+                        maxLength={80}
                         autoComplete="username"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
                         placeholder={
                           mode === 'login'
-                            ? 'Nhập tên tài khoản'
-                            : 'Ví dụ: minhan2015 (chữ không dấu, số, ., _, -)'
+                            ? 'Nhập tên tài khoản hoặc email'
+                            : 'Ví dụ: minhan2015 hoặc email@gmail.com'
                         }
                         className="w-full min-h-[44px] px-3.5 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-blue-700"
                       />
                     </div>
+
+                    {mode === 'register' && selectedRole === 'STUDENT' && (
+                      <div>
+                        <label htmlFor="inviteCode" className="block text-sm font-medium text-slate-800 mb-1.5">
+                          Mã lớp học / Mã mời (không bắt buộc)
+                        </label>
+                        <input
+                          id="inviteCode"
+                          type="text"
+                          maxLength={24}
+                          value={inviteCode}
+                          onChange={(e) => setInviteCode(e.target.value)}
+                          placeholder="Để trống để đăng ký tự do hoặc nhập mã GV-/PH-..."
+                          className="w-full min-h-[44px] px-3.5 py-2 font-mono text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-blue-700"
+                        />
+                      </div>
+                    )}
 
                     {/* Role-Specific Verification Field */}
                     {mode === 'register' && selectedRole === 'OWNER' && (
@@ -566,11 +603,11 @@ export default function PortalAuth({ onAuthenticated }: PortalAuthProps) {
                             id="password"
                             type={showPassword ? 'text' : 'password'}
                             required
-                            minLength={8}
+                            minLength={6}
                             autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            placeholder="Tối thiểu 8 ký tự"
+                            placeholder="Tối thiểu 6 ký tự"
                             className="w-full min-h-[44px] pl-3.5 pr-11 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-blue-700"
                           />
                           <button
@@ -593,7 +630,7 @@ export default function PortalAuth({ onAuthenticated }: PortalAuthProps) {
                             id="confirmPassword"
                             type={showPassword ? 'text' : 'password'}
                             required
-                            minLength={8}
+                            minLength={6}
                             autoComplete="new-password"
                             value={confirmPassword}
                             onChange={(e) => setConfirmPassword(e.target.value)}
@@ -851,9 +888,9 @@ export default function PortalAuth({ onAuthenticated }: PortalAuthProps) {
 
       <footer className="border-t border-slate-200 bg-white">
         <div className="max-w-[1280px] mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-            <span>TriThức Quest · Học Tập Qua Trò Chơi Lớp 1–12 & Gia Sư AI</span>
+          <div className="flex items-center gap-2.5">
+            <BrandLogo size="sm" />
+            <span className="font-medium text-slate-700">TriThức Quest · Học Tập Qua Trò Chơi Lớp 1–12 & Gia Sư AI</span>
           </div>
           <span>© 2026 TriThức Quest</span>
         </div>

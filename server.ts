@@ -66,7 +66,7 @@ const VALID_GAME_MODES = new Set<GameMode>([
   'DECEPTIVE_DINOS',
   'MONSTER_BRAWL',
 ]);
-const USERNAME_REGEX = /^[a-zA-Z0-9._-]{3,40}$/;
+const USERNAME_REGEX = /^[a-zA-Z0-9._@-]{3,80}$/;
 
 function getClientIp(req: Request): string {
   const forwarded = req.headers['x-forwarded-for'];
@@ -100,10 +100,24 @@ function verifySameOriginOnMutation(req: Request, res: Response, next: NextFunct
     next();
     return;
   }
+  const secFetchSite = req.headers['sec-fetch-site'];
+  if (secFetchSite === 'same-origin' || secFetchSite === 'same-site') {
+    next();
+    return;
+  }
   const expectedHost = (req.headers['x-forwarded-host'] || req.headers.host || '').toString().split(',')[0].trim();
   try {
     const parsedOrigin = new URL(origin);
-    if (expectedHost && parsedOrigin.host !== expectedHost) {
+    const originHost = parsedOrigin.host;
+    const originHostname = parsedOrigin.hostname.toLowerCase();
+    const isTrustedPreviewOrigin =
+      originHostname === 'localhost' ||
+      originHostname === '127.0.0.1' ||
+      originHostname.endsWith('.run.app') ||
+      originHostname.endsWith('.aistudio.google.com') ||
+      originHostname.endsWith('.googleusercontent.com');
+
+    if (expectedHost && originHost !== expectedHost && !isTrustedPreviewOrigin) {
       res.status(403).json({ error: 'Yêu cầu từ nguồn không hợp lệ.' });
       return;
     }
@@ -221,15 +235,15 @@ async function startServer(): Promise<void> {
 
     if (!USERNAME_REGEX.test(usernameRaw)) {
       res.status(400).json({
-        error: 'Tên tài khoản phải dài từ 3 đến 40 ký tự (chỉ gồm chữ cái không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang).',
+        error: 'Tên tài khoản hoặc email phải dài từ 3 đến 80 ký tự (chỉ gồm chữ không dấu, số, @, dấu chấm, gạch dưới hoặc gạch ngang).',
       });
       return;
     }
 
     const username = usernameRaw;
 
-    if (password.length < 8 || password.length > 128) {
-      res.status(400).json({ error: 'Mật khẩu phải có độ dài từ 8 đến 128 ký tự.' });
+    if (password.length < 6 || password.length > 128) {
+      res.status(400).json({ error: 'Mật khẩu phải có độ dài từ 6 đến 128 ký tự.' });
       return;
     }
 
@@ -240,9 +254,9 @@ async function startServer(): Promise<void> {
 
     const role = roleRaw as UserRole;
 
-    // Rate-limit verification attempts for code-gated roles (OWNER, TEACHER, STUDENT)
+    // Rate-limit verification attempts for code-gated roles (OWNER, TEACHER, or STUDENT when an invite code is supplied)
     const verifyRateKey = `reg_verify:${ipAddress}:${role}`;
-    if (role === 'OWNER' || role === 'TEACHER' || role === 'STUDENT') {
+    if (role === 'OWNER' || role === 'TEACHER' || (role === 'STUDENT' && inviteCode.length > 0)) {
       const rateStatus = checkRateLimit(verifyRateKey);
       if (!rateStatus.allowed) {
         logAuthEvent({
@@ -477,7 +491,7 @@ async function startServer(): Promise<void> {
 
       db.prepare(`
         INSERT INTO coin_transactions (id, user_id, amount, tx_type, source, description, created_at)
-        VALUES (?, ?, 150, 'BONUS', 'WELCOME', 'Quà chào mừng thành viên mới EDU LMT (+150 Xu)', ?)
+        VALUES (?, ?, 150, 'BONUS', 'WELCOME', 'Quà chào mừng thành viên mới TriThức Quest (+150 Xu)', ?)
       `).run(crypto.randomUUID(), userId, nowIso);
 
       db.exec('COMMIT');

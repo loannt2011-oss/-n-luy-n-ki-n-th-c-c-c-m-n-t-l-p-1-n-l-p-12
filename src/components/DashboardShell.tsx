@@ -55,6 +55,7 @@ import type {
   WalletSnapshot,
 } from '../types';
 import AiTutorStudio from './AiTutorStudio';
+import BrandLogo from './BrandLogo';
 import GamesArcadeView from './GamesArcadeView';
 import LearningArena from './LearningArena';
 import ShopView from './ShopView';
@@ -453,9 +454,10 @@ export default function DashboardShell({
       {/* Sidebar Navigation */}
       <aside className="relative z-10 w-full lg:w-64 shrink-0 bg-white/92 backdrop-blur-md border-b lg:border-b-0 lg:border-r border-slate-200/80 flex flex-col justify-between">
         <div>
-          <div className="h-16 px-6 border-b border-slate-200 flex items-center justify-between">
-            <span className="font-display text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap">
-              TriThức Quest
+          <div className="h-16 px-5 border-b border-slate-200 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2.5 font-display text-base font-extrabold tracking-tight text-slate-900 whitespace-nowrap">
+              <BrandLogo size="sm" />
+              <span>TriThức Quest</span>
             </span>
             <button
               type="button"
