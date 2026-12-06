@@ -56,7 +56,7 @@ export const SHOP_CATALOG: ShopCatalogItem[] = [
     description: 'Kiến trúc kính gỗ bên hồ núi tuyết ánh hoàng hôn dịu mắt, mở khóa sẵn cho mọi thành viên TriThức Quest.',
     effectLabel: 'Hình nền toàn trang',
     isDefaultUnlocked: true,
-    imageUrl: '/src/assets/images/bg_scenic_aurora_1796435007253.jpg',
+    imageUrl: '/src/assets/images/hero_edulmt_campus_1796399240969.jpg',
   },
   {
     id: 'bg_botanical_studio',
@@ -66,7 +66,7 @@ export const SHOP_CATALOG: ShopCatalogItem[] = [
     rarity: 'RARE',
     description: 'Thư viện gỗ sồi ấm áp tràn ngập cây xanh và ánh nắng mai qua khung cửa kính cao.',
     effectLabel: 'Hình nền toàn trang',
-    imageUrl: '/src/assets/images/bg_botanical_studio_1796435007328.jpg',
+    imageUrl: '/src/assets/images/k12_tieu_hoc_meadow_1796487633793.jpg',
   },
   {
     id: 'bg_cosmic_observatory',
@@ -76,7 +76,7 @@ export const SHOP_CATALOG: ShopCatalogItem[] = [
     rarity: 'EPIC',
     description: 'Đài thiên văn mái vòm đồng thau hướng ra bầu trời sao và dải Ngân Hà huyền ảo.',
     effectLabel: 'Hình nền toàn trang',
-    imageUrl: '/src/assets/images/bg_cosmic_observatory_1796435006951.jpg',
+    imageUrl: '/src/assets/images/k12_thpt_collegiate_hall_1796487634208.jpg',
   },
   {
     id: 'bg_emerald_campus',
@@ -96,7 +96,7 @@ export const SHOP_CATALOG: ShopCatalogItem[] = [
     rarity: 'RARE',
     description: 'Bối cảnh bàn cờ nỉ ngọc lục bảo và gỗ óc chó thủ công dành cho người yêu trí tuệ.',
     effectLabel: 'Hình nền toàn trang',
-    imageUrl: '/src/assets/images/arcade_hero_table_1796435008141.jpg',
+    imageUrl: '/src/assets/images/k12_thcs_stem_atrium_1796487633908.jpg',
   },
   {
     id: 'frame_golden_compass',
@@ -160,7 +160,6 @@ export const SHOP_CATALOG: ShopCatalogItem[] = [
     rarity: 'EPIC',
     description: 'Tượng gốm đồng thau Cú Mèo thông thái đồng hành bên thanh hồ sơ của bạn.',
     effectLabel: 'Linh vật đồng hành',
-    imageUrl: '/src/assets/images/shop_mascot_owl_1796435007627.jpg',
   },
   {
     id: 'mascot_stem_bot',

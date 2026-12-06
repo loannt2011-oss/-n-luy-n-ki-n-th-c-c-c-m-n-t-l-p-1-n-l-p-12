@@ -854,7 +854,7 @@ export default function GamesArcadeView({
       <section className="relative overflow-hidden rounded-2xl border border-slate-200/80 edulmt-hero-fallback text-white">
         {!bannerImgError && (
           <img
-            src="/src/assets/images/arcade_hero_table_1796435008141.jpg"
+            src="/src/assets/images/k12_thcs_stem_atrium_1796487633908.jpg"
             alt="Khu trò chơi trí tuệ TriThức Quest"
             referrerPolicy="no-referrer"
             onError={() => setBannerImgError(true)}

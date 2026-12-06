@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
@@ -149,7 +151,27 @@ export interface LessonAttemptRow {
   created_at: string;
 }
 
-const dbPath = path.join(process.cwd(), 'edulmt.db');
+function resolveDbPath(): string {
+  const envPath = process.env.DB_PATH?.trim();
+  if (envPath) {
+    const resolvedEnvPath = path.resolve(envPath);
+    fs.mkdirSync(path.dirname(resolvedEnvPath), { recursive: true });
+    return resolvedEnvPath;
+  }
+
+  const primaryPath = path.resolve(import.meta.dirname, '..', 'edulmt.db');
+  try {
+    fs.accessSync(path.dirname(primaryPath), fs.constants.W_OK);
+    if (fs.existsSync(primaryPath)) {
+      fs.accessSync(primaryPath, fs.constants.W_OK);
+    }
+    return primaryPath;
+  } catch {
+    return path.join(os.tmpdir(), 'trithuc-quest-edulmt.db');
+  }
+}
+
+const dbPath = resolveDbPath();
 export const db = new DatabaseSync(dbPath);
 
 db.exec(`
@@ -354,7 +376,7 @@ if (!refreshedUserCols.has('coins')) {
   db.exec('ALTER TABLE users ADD COLUMN coins INTEGER NOT NULL DEFAULT 150;');
 }
 if (!refreshedUserCols.has('active_theme_id')) {
-  db.exec("ALTER TABLE users ADD COLUMN active_theme_id TEXT NOT NULL DEFAULT 'bg_scenic_aurora';");
+  db.exec("ALTER TABLE users ADD COLUMN active_theme_id TEXT NOT NULL DEFAULT 'bg_k12_tieuhoc';");
 }
 if (!refreshedUserCols.has('active_frame_id')) {
   db.exec('ALTER TABLE users ADD COLUMN active_frame_id TEXT;');

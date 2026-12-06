@@ -87,7 +87,7 @@ export const SCENIC_THEMES: Record<string, ScenicThemeMeta> = {
     heroScrimClass: 'bg-gradient-to-br from-slate-950/78 via-slate-900/58 to-blue-950/60',
     accentButtonClass: 'bg-blue-700 hover:bg-blue-800 focus-visible:ring-blue-700',
     eyebrowClass: 'text-sky-200',
-    imageUrl: '/src/assets/images/bg_scenic_aurora_1796435007253.jpg',
+    imageUrl: '/src/assets/images/hero_edulmt_campus_1796399240969.jpg',
     overlayGradient:
       'linear-gradient(135deg, rgba(248, 250, 252, 0.72) 0%, rgba(241, 245, 249, 0.58) 50%, rgba(224, 242, 254, 0.66) 100%)',
     fallbackGradient: 'linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 55%, #dbeafe 100%)',
@@ -106,7 +106,7 @@ export const SCENIC_THEMES: Record<string, ScenicThemeMeta> = {
     heroScrimClass: 'bg-gradient-to-br from-slate-950/78 via-emerald-950/60 to-slate-900/58',
     accentButtonClass: 'bg-emerald-700 hover:bg-emerald-800 focus-visible:ring-emerald-700',
     eyebrowClass: 'text-emerald-200',
-    imageUrl: '/src/assets/images/bg_botanical_studio_1796435007328.jpg',
+    imageUrl: '/src/assets/images/k12_tieu_hoc_meadow_1796487633793.jpg',
     overlayGradient:
       'linear-gradient(135deg, rgba(250, 250, 249, 0.72) 0%, rgba(240, 253, 244, 0.60) 55%, rgba(241, 245, 249, 0.68) 100%)',
     fallbackGradient: 'linear-gradient(135deg, #ecfdf5 0%, #f8fafc 60%, #fef3c7 100%)',
@@ -125,7 +125,7 @@ export const SCENIC_THEMES: Record<string, ScenicThemeMeta> = {
     heroScrimClass: 'bg-gradient-to-br from-slate-950/78 via-indigo-950/58 to-slate-900/55',
     accentButtonClass: 'bg-blue-700 hover:bg-blue-800 focus-visible:ring-blue-700',
     eyebrowClass: 'text-indigo-200',
-    imageUrl: '/src/assets/images/bg_cosmic_observatory_1796435006951.jpg',
+    imageUrl: '/src/assets/images/k12_thpt_collegiate_hall_1796487634208.jpg',
     overlayGradient:
       'linear-gradient(135deg, rgba(15, 23, 42, 0.36) 0%, rgba(30, 41, 59, 0.28) 50%, rgba(30, 58, 138, 0.34) 100%)',
     fallbackGradient: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1e3a8a 100%)',
@@ -163,7 +163,7 @@ export const SCENIC_THEMES: Record<string, ScenicThemeMeta> = {
     heroScrimClass: 'bg-gradient-to-br from-slate-950/80 via-emerald-950/60 to-slate-900/58',
     accentButtonClass: 'bg-emerald-700 hover:bg-emerald-800 focus-visible:ring-emerald-700',
     eyebrowClass: 'text-amber-200',
-    imageUrl: '/src/assets/images/arcade_hero_table_1796435008141.jpg',
+    imageUrl: '/src/assets/images/k12_thcs_stem_atrium_1796487633908.jpg',
     overlayGradient:
       'linear-gradient(135deg, rgba(248, 250, 252, 0.70) 0%, rgba(236, 253, 245, 0.56) 55%, rgba(241, 245, 249, 0.68) 100%)',
     fallbackGradient: 'linear-gradient(135deg, #ecfdf5 0%, #f1f5f9 60%, #e2e8f0 100%)',
@@ -221,7 +221,6 @@ export const TITLE_LABELS: Record<string, { label: string; accentClass: string }
 export const MASCOT_LABELS: Record<string, { label: string; imageUrl?: string }> = {
   mascot_scholar_owl: {
     label: 'Cú Mèo Học Giả',
-    imageUrl: '/src/assets/images/shop_mascot_owl_1796435007627.jpg',
   },
   mascot_stem_bot: {
     label: 'Robot Trợ Lý Robotics',

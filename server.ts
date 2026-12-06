@@ -4,7 +4,6 @@ import http from 'node:http';
 import path from 'node:path';
 import express from 'express';
 import type { NextFunction, Request, Response } from 'express';
-import { createServer as createViteServer } from 'vite';
 import {
   db,
   findUserById,
@@ -2188,6 +2187,10 @@ async function startServer(): Promise<void> {
     });
   });
 
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'Không tìm thấy đường dẫn API.' });
+  });
+
   app.use('/api', (err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     console.error('API Error:', err);
     if (!res.headersSent) {
@@ -2197,32 +2200,92 @@ async function startServer(): Promise<void> {
     }
   });
 
-  if (process.env.NODE_ENV === 'production') {
-    const distDir = path.resolve(process.cwd(), 'dist');
+  const distCandidates = [
+    path.resolve(import.meta.dirname, 'dist'),
+    path.resolve(process.cwd(), 'dist'),
+  ];
+  const distDir =
+    distCandidates.find((candidate) => fs.existsSync(path.join(candidate, 'index.html'))) ??
+    distCandidates[0];
+  const distIndexFile = path.join(distDir, 'index.html');
+  const isDevCommand =
+    process.env.npm_lifecycle_event === 'dev' ||
+    process.env.NODE_ENV === 'development';
+
+  const mountStaticDist = (): boolean => {
+    if (!fs.existsSync(distIndexFile)) {
+      return false;
+    }
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
-      const indexFile = path.join(distDir, 'index.html');
-      if (fs.existsSync(indexFile)) {
-        res.sendFile(indexFile);
-      } else {
-        res.status(404).send('Build output not found.');
-      }
+      res.sendFile(distIndexFile);
     });
-  } else {
+    return true;
+  };
+
+  const mountViteDev = async (): Promise<void> => {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);
+  };
+
+  if (process.env.NODE_ENV === 'production' || (!isDevCommand && fs.existsSync(distIndexFile))) {
+    if (!mountStaticDist()) {
+      try {
+        await mountViteDev();
+      } catch {
+        app.get('*', (_req, res) => {
+          res.status(503).send('Bản dựng chưa sẵn sàng. Hãy chạy "npm run build" trước khi khởi động.');
+        });
+      }
+    }
+  } else {
+    try {
+      await mountViteDev();
+    } catch (viteErr) {
+      if (!mountStaticDist()) {
+        throw viteErr;
+      }
+    }
   }
 
-  const PORT = 3000;
+  const PORT = resolveServerPort();
   const httpServer = http.createServer(app);
   setupArenaWebSocket(httpServer);
 
   httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`TriThức Quest server + WebSocket arena listening on http://0.0.0.0:${PORT}`);
   });
+}
+
+function resolveServerPort(): number {
+  const args = process.argv.slice(2);
+  for (let i = 0; i < args.length; i += 1) {
+    const arg = args[i];
+    if (arg === '--port' && args[i + 1]) {
+      const parsed = Number(args[i + 1]);
+      if (Number.isInteger(parsed) && parsed > 0) return parsed;
+    } else if (arg.startsWith('--port=')) {
+      const parsed = Number(arg.slice(7));
+      if (Number.isInteger(parsed) && parsed > 0) return parsed;
+    }
+  }
+
+  const envPort = Number(process.env.PORT);
+  const nginxPort = Number(process.env.NGINX_PORT);
+  const defaultPort = Number(process.env.DEFAULT_APP_PORT) || 3000;
+  if (Number.isInteger(envPort) && envPort > 0) {
+    // Inside AI Studio IDE container, nginx already occupies NGINX_PORT and proxies to DEFAULT_APP_PORT
+    if (Number.isInteger(nginxPort) && nginxPort > 0 && envPort === nginxPort) {
+      return defaultPort;
+    }
+    return envPort;
+  }
+
+  return defaultPort;
 }
 
 startServer().catch((err) => {
